@@ -1,0 +1,101 @@
+﻿<Window x:Class="ASTStudio.Controls.PollsPredictionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AST Studio — Sondagens &amp; Previsoes"
+        Width="740"
+        Height="640"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="#0B0D12"
+        Foreground="#F1F5F9">
+
+    <Border Background="#0F121A" BorderBrush="#9146FF" BorderThickness="1.5" CornerRadius="8" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Atualizar" Style="{StaticResource StudioSecondaryButtonStyle}" Padding="10,4" Margin="0,0,6,0" Click="RefreshAllBtn_Click" />
+                    <Button Content="×" Width="30" Height="28" Padding="0" FontSize="16" Style="{StaticResource StudioSecondaryButtonStyle}" Click="CloseBtn_Click" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="SONDAGENS (POLLS) &amp; PREVISOES (PREDICTIONS)" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" />
+                    <TextBlock Text="Cria, acompanha votos/pontos em tempo real e encerra diretamente pela Twitch Helix API." FontSize="11.5" Foreground="#94A3B8" />
+                </StackPanel>
+            </DockPanel>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Coluna Esquerda: Sondagens (Polls) -->
+                <Border Grid.Column="0" Style="{StaticResource StudioCardStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock Text="SONDAGEM (POLL)" FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="#A970FF" Margin="0,0,0,8" />
+
+                            <TextBlock Text="PERGUNTA" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,3" />
+                            <TextBox x:Name="PollTitleBox" Style="{StaticResource StudioTextBoxStyle}" Margin="0,0,0,8" />
+
+                            <TextBlock Text="OPCOES (1 POR LINHA — MIN 2, MAX 5)" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,3" />
+                            <TextBox x:Name="PollChoicesBox" Style="{StaticResource StudioTextBoxStyle}" Height="82" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="0,0,0,8" />
+
+                            <DockPanel Margin="0,0,0,12">
+                                <Button DockPanel.Dock="Right" Content="Lancar Sondagem" Style="{StaticResource StudioPrimaryButtonStyle}" Click="CreatePollBtn_Click" />
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Duracao (s):" FontSize="11.5" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBox x:Name="PollDurationBox" Text="60" Width="62" Style="{StaticResource StudioTextBoxStyle}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <Border Background="#0B0D12" BorderBrush="#232B3E" BorderThickness="1" CornerRadius="6" Padding="10">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="ActivePollPanel" />
+                            </ScrollViewer>
+                        </Border>
+                    </DockPanel>
+                </Border>
+
+                <!-- Coluna Direita: Previsoes (Predictions) -->
+                <Border Grid.Column="2" Style="{StaticResource StudioCardStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock Text="PREVISAO (PREDICTION)" FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="#10B981" Margin="0,0,0,8" />
+
+                            <TextBlock Text="DESAFIO / PERGUNTA" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,3" />
+                            <TextBox x:Name="PredTitleBox" Style="{StaticResource StudioTextBoxStyle}" Margin="0,0,0,8" />
+
+                            <TextBlock Text="RESULTADOS POSSIVEIS (1 POR LINHA — MIN 2)" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,3" />
+                            <TextBox x:Name="PredOutcomesBox" Style="{StaticResource StudioTextBoxStyle}" Height="82" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="0,0,0,8" />
+
+                            <DockPanel Margin="0,0,0,12">
+                                <Button DockPanel.Dock="Right" Content="Lancar Previsao" Style="{StaticResource StudioPrimaryButtonStyle}" Background="#10B981" BorderBrush="#10B981" Click="CreatePredBtn_Click" />
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Janela (s):" FontSize="11.5" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBox x:Name="PredWindowBox" Text="120" Width="62" Style="{StaticResource StudioTextBoxStyle}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <Border Background="#0B0D12" BorderBrush="#232B3E" BorderThickness="1" CornerRadius="6" Padding="10">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="ActivePredPanel" />
+                            </ScrollViewer>
+                        </Border>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock x:Name="DialogStatusText" Grid.Row="2" Text="Pronto." FontFamily="Consolas" FontSize="11" Foreground="#94A3B8" Margin="0,12,0,0" />
+        </Grid>
+    </Border>
+</Window>

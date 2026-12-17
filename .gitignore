@@ -1,0 +1,22 @@
+# Build & Publish
+bin/
+obj/
+publish-dist/
+Installer/
+*.exe
+*.dll
+*.pdb
+
+# IDEs
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Logs & Backups locais
+*.log
+*.zip
+studio_config.json
+studio_pro_config.json
+blaster_config.json
+NowPlaying.txt

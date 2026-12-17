@@ -1,0 +1,161 @@
+﻿<Window x:Class="ASTStudio.Controls.GoingLiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AST Studio — Going Live Blaster"
+        Width="660"
+        Height="680"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="#0B0D12"
+        Foreground="#F1F5F9">
+
+    <Border Background="#0F121A" BorderBrush="#9146FF" BorderThickness="1.5" CornerRadius="8" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Cabecalho -->
+            <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                <Button DockPanel.Dock="Right" Content="×" Width="30" Height="28" Padding="0" FontSize="16" Style="{StaticResource StudioSecondaryButtonStyle}" Click="CloseBtn_Click" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="10" Height="10" Fill="#EF4444" Margin="0,0,10,0" />
+                    <StackPanel>
+                        <TextBlock Text="GOING LIVE BLASTER" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" />
+                        <TextBlock Text="Dispara notificacoes automaticas + abre compositores e gera banners PNG." FontSize="11.5" Foreground="#94A3B8" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Corpo com Scroll -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                <StackPanel>
+                    <!-- Mensagem do Anuncio -->
+                    <Border Style="{StaticResource StudioCardStyle}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,6">
+                                <Button DockPanel.Dock="Right" Content="Regenerar do Modelo" Style="{StaticResource StudioSecondaryButtonStyle}" Padding="8,2" FontSize="10.5" Click="ResetMsgBtn_Click" />
+                                <TextBlock Text="MENSAGEM DA NOTIFICACAO" FontFamily="Consolas" FontSize="10.5" Foreground="#A970FF" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBox x:Name="MessageBoxText"
+                                     Style="{StaticResource StudioTextBoxStyle}"
+                                     Height="74"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalContentAlignment="Top" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Destinos Automaticos + Semi-Automaticos -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource StudioCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="ENVIO 100% AUTOMATICO" FontFamily="Consolas" FontSize="10.5" Foreground="#10B981" Margin="0,0,0,8" />
+                                <CheckBox x:Name="ChkDiscord" Content="Discord (Webhook + Embed)" Foreground="#F1F5F9" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ChkDiscordBanner" Content="Anexar Banner PNG no Discord" Foreground="#94A3B8" FontSize="11.5" Margin="18,0,0,8" />
+                                <CheckBox x:Name="ChkBluesky" Content="Bluesky (Post automatico)" Foreground="#F1F5F9" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ChkTelegram" Content="Telegram (Canal / Grupo)" Foreground="#F1F5F9" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource StudioCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="1-CLIQUE &amp; KIT VISUAL" FontFamily="Consolas" FontSize="10.5" Foreground="#F59E0B" Margin="0,0,0,8" />
+                                <CheckBox x:Name="ChkX" Content="X / Twitter (abrir ja preenchido)" Foreground="#F1F5F9" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ChkThreads" Content="Threads (abrir ja preenchido)" Foreground="#F1F5F9" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ChkInstagram" Content="Instagram (Banner Story 9:16)" Foreground="#F1F5F9" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ChkTikTok" Content="TikTok (Banner Story 9:16)" Foreground="#F1F5F9" Margin="0,0,0,6" />
+                                <CheckBox x:Name="ChkYouTube" Content="YouTube (Post Comunidade 16:9)" Foreground="#F1F5F9" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Banners PNG Rapidos -->
+                    <Border Style="{StaticResource StudioCardStyle}" Margin="0,0,0,12">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Copiar Banner 16:9" Style="{StaticResource StudioSecondaryButtonStyle}" Padding="9,5" Margin="0,0,6,0" Click="CopyPostBannerBtn_Click" />
+                                <Button Content="Pasta Banners" Style="{StaticResource StudioSecondaryButtonStyle}" Padding="9,5" Click="OpenBannersBtn_Click" />
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                                <TextBlock Text="Banners PNG Automaticos" FontSize="13" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                <TextBlock Text="Gera Story (1080x1920) e Post (1280x720) com titulo e jogo atuais." FontSize="11" Foreground="#94A3B8" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Configuracao Opcional das Ligacoes -->
+                    <Expander Header="Configurar Ping Discord, Webhooks Extra, Bluesky e Telegram"
+                              Foreground="#94A3B8"
+                              FontSize="12"
+                              Margin="0,0,0,12">
+                        <Border Style="{StaticResource StudioCardStyle}" Margin="0,6,0,0">
+                            <StackPanel>
+                                <TextBlock Text="PING DISCORD (ex: @everyone ou &lt;@&amp;ID_DO_CARGO&gt; — deixa vazio sem ping)" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                <TextBox x:Name="DiscordPingBox" Style="{StaticResource StudioTextBoxStyle}" Margin="0,0,0,10" />
+
+                                <TextBlock Text="WEBHOOKS DISCORD EXTRA (1 por linha, opcional)" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                <TextBox x:Name="ExtraWebhooksBox" Style="{StaticResource StudioTextBoxStyle}" Height="46" AcceptsReturn="True" Margin="0,0,0,10" />
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="BLUESKY HANDLE (ex: nome.bsky.social)" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                        <TextBox x:Name="BskyHandleBox" Style="{StaticResource StudioTextBoxStyle}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="BLUESKY APP PASSWORD" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                        <PasswordBox x:Name="BskyPassBox" Height="32" Background="#0D1018" Foreground="#F1F5F9" BorderBrush="#232B3E" BorderThickness="1" Padding="8,4" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="TELEGRAM BOT TOKEN" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                        <PasswordBox x:Name="TgTokenBox" Height="32" Background="#0D1018" Foreground="#F1F5F9" BorderBrush="#232B3E" BorderThickness="1" Padding="8,4" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="TELEGRAM CHAT ID (ex: @teucanal)" FontFamily="Consolas" FontSize="10" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                        <TextBox x:Name="TgChatBox" Style="{StaticResource StudioTextBoxStyle}" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Expander>
+
+                    <!-- Relatorio do Disparo -->
+                    <Border x:Name="ResultsBorder" Visibility="Collapsed" Background="#0B0D12" BorderBrush="#232B3E" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <StackPanel x:Name="ResultsPanel" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Rodape de Acoes -->
+            <DockPanel Grid.Row="2" Margin="0,14,0,0">
+                <Button DockPanel.Dock="Left" Content="Copiar Texto" Style="{StaticResource StudioSecondaryButtonStyle}" Click="CopyTextBtn_Click" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Fechar" Style="{StaticResource StudioSecondaryButtonStyle}" Margin="0,0,8,0" Click="CloseBtn_Click" />
+                    <Button x:Name="LaunchBtn" Content="DISPARAR PARA TODAS" Style="{StaticResource StudioPrimaryButtonStyle}" Padding="18,8" Click="LaunchBtn_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>
