@@ -18,7 +18,6 @@ DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=Installer
 OutputBaseFilename=ASTStudio-Setup-v{#MyAppVersion}
 SetupIconFile=Assets\ast_studio.ico
